@@ -144,6 +144,28 @@ footer{border-top:1px solid var(--border)}
 .light #moveTabs button[aria-pressed=true]{background:#eee9fb}
 @media(max-width:760px){#moveTabs{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr 1.2fr;gap:0;margin:5px 0 10px}
 #moveTabs button{font-size:clamp(12px,3.45vw,14px);padding:11px 0;white-space:nowrap;letter-spacing:-.6px}}
+.extra{--cell:#171621;--head:#342b4a;--key:#e0d6fa;--line:#514765;--muted:#d4cee5}
+.light .extra{--cell:#fff;--head:#e7e0f7;--key:#422770;--line:#cdc3df;--muted:#39314d}
+.breakdown{display:grid;gap:20px;align-items:start}
+.breakdown.hasclip{grid-template-columns:minmax(0,33%) minmax(0,1fr)}
+.numbers{min-width:0}.inputline{margin-bottom:10px;color:var(--muted)}.inputline b{font-size:16px;margin-right:8px}.inputline .cmd{margin-left:6px}
+.extra table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.45;font-variant-numeric:tabular-nums}
+.extra th,.extra td{padding:8px;border:1px solid var(--line);text-align:center}
+.extra th{color:var(--key);background:var(--head);font-size:13px}
+.extra td{background:var(--cell);font-weight:600}
+.timings td{font-size:16px}.specs{margin-top:10px}.specs th{width:27%;text-align:left;padding-left:12px}
+.notes{padding:0 0 0 21px;margin:14px 0 0;color:var(--muted)}.notes li::marker{color:var(--lime)}
+.sources{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.clip{display:grid;gap:8px;min-width:0;max-width:480px}
+.clip img,.clip video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#100e17;border-radius:6px;margin:0}
+.clip span:empty{display:none}.clip button{color:var(--lime);min-height:42px}
+#bonus summary{padding:14px;font-weight:bold}#bonus{margin-top:20px}
+@media(max-width:1000px){.breakdown.hasclip{grid-template-columns:1fr}.clip{width:100%;margin:auto}.breakdown{gap:12px}}
+@media(max-width:640px){
+.extra th,.extra td{padding:7px 3px;font-size:13px}.extra th{font-size:12px}
+.specs tr{display:grid;grid-template-columns:51% 49%}.specs th{width:auto;text-align:left;padding-left:8px}
+.specs tbody,.specs{display:block}.specs :is(td,th){border-top:0}.specs td{border-left:0}.specs{border-top:1px solid var(--line)}
+}
 </style>
 <script>try{if(JSON.parse(localStorage.getItem('sf6.library.v1'))?.light)document.documentElement.classList.add('light')}catch{}</script>
 <header id="top"><b>STREET FIGHTER 6</b><div class="header-links"><button id="theme" class="btn" type="button" aria-label="밝은 모드" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></button><a id="patchnote" class="btn" href="https://greedthread.github.io/sf6_patchnote/" target="_blank" rel="noopener noreferrer" aria-label="패치노트 새 창에서 열기">패치노트 ↗</a><button id="gear" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>설정</button></div></header>
@@ -156,7 +178,7 @@ footer{border-top:1px solid var(--border)}
 <div class="line"><button id="help">ⓘ 수치 읽는 법</button><select id="sort" aria-label="정렬"></select></div>
 <div id="moveTabs" role="group" aria-label="기술 종류"></div>
 <div id="cols" class="grid"></div><section id="list"></section><p id="empty" hidden>조건에 맞는 기술이 없습니다.<br><button class="hot" id="clear">검색 조건 초기화</button></p><button class="btn" id="more">더 보기</button>
-</main>
+<details id="bonus" hidden></details></main>
 <footer><span>CAPCOM 공식 프레임 데이터 · 2026.12.18 수집<br>기술 이미지는 공식 커맨드 목록의 대표 장면입니다. 기술명과 설명은 비공식 한국어 번역입니다. © CAPCOM<span class="contact">오역 / 오류 문의 <a href="mailto:greed.thread@gmail.com">greed.thread@gmail.com</a> 으로 문의 주세요.</span></span><a id="official" target="_blank" rel="noopener">공식 프레임 표 ↗</a></footer>
 <button id="toplink" hidden aria-label="맨 위로">↑</button>
 <dialog id="prefs"><div class="line"><h2>화면 설정</h2><button class="close">닫기 ✕</button></div>
@@ -167,7 +189,7 @@ footer{border-top:1px solid var(--border)}
 <p><b class="hot">회복</b>은 공격 후 경직입니다. 착지 후 경직은 표시된 값을 쓰고, 합산 표기는 더합니다. 전체 동작 시간만 있는 기술은 회복 검색에서 제외합니다.</p>
 <p>히트·가드 시 +는 유리, −는 불리, 다운은 상대가 쓰러지는 경우입니다. 범위는 검색 구간과 겹치면 포함됩니다. 정렬은 최솟값 기준입니다. 수치가 없는 칸은 해당 조건 검색에서 빠집니다.</p>
 <p>기술을 누르면 원문 수치와 조건을 확인할 수 있습니다. *는 특수 조건입니다. 강도별로 대표 이미지를 공유하며 이미지가 없는 기술은 사진 칸을 비워 둡니다.</p>
-</dialog><script src="./fighters.js?v=581092658f89"></script><script src="./moves.js?v=3dbb1e590cca"></script><script src="./shots-1.js?v=eedeb74b3a67"></script><script src="./shots-2.js?v=b74d28e5d919"></script><script src="./shots-3.js?v=c9c603aeb601"></script><script src="./shots-4.js?v=f149952c5ae3"></script><script src="./app.js?v=35fa925971eb"></script></html>
+</dialog><script src="./fighters.js?v=581092658f89"></script><script src="./moves.js?v=3dbb1e590cca"></script><script src="./shots-1.js?v=eedeb74b3a67"></script><script src="./shots-2.js?v=b74d28e5d919"></script><script src="./shots-3.js?v=c9c603aeb601"></script><script src="./shots-4.js?v=f149952c5ae3"></script><script src="./app.js?v=af68737e921d"></script></html>
 
 
 

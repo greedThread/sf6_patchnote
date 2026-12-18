@@ -30,6 +30,56 @@ function strength(g,name){
  if(g===3)return ({SA1:0,SA2:1,SA3:2,CA:3})[raw.split(' ')[0]]??4
  return 0
 }
+const variants={
+ 'cviper':[ ['503','[Thunder Dash]Feint'] ],
+ 'cammy':[ ['504','Cannon Strike','(앞으로 점프하는 동안)'],['504','OD Cannon Strike','(앞으로 점프하는 동안)'] ],
+ 'elena':[ ['507','OD Lynx Whirl'] ],
+ 'guile':[ ['505','OD Sonic Cross2'],['506','Sonic Break(Single shot)'] ],
+ 'lily':[ ['506','OD Condor Dive'],['506','[Windclad]OD Condor Dive'] ]
+}
+for(const r of rows){
+ const v=variants[r[0]]?.find(([,name,cond])=>name===r[2]&&(!cond||cond===r[19]))
+ if(v)r[4]=r[0]+v[0]
+}
+const bonus=[['chunli407','춘리 · 벽 점프'],['rashid412','라시드 · 벽 점프'],['marisa401','마리사 · 마리사 스타일'],['lily505','릴리 · 콘도르 다이브 추가타']]
+function player(code){
+ return '<div class="clip" data-code="'+code+'"><img alt="공식 대표 장면" src="'+pics[code]+'"><button class="btn" type="button">▶ 공식 시연 반복 재생</button><span role="status"></span></div>'
+}
+function stopClip(clip){
+ const v=clip.querySelector('video')
+ if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}
+ clip.querySelector('span').textContent='';clip.querySelector('img').hidden=false
+ clip.querySelector('button').hidden=false
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('.clip button')
+ if(!button)return
+ const clip=button.closest('.clip'),code=clip.dataset.code
+ document.querySelectorAll('.clip:has(video)').forEach(stopClip)
+ const video=document.createElement('video'),status=clip.querySelector('span')
+ video.controls=video.muted=video.loop=video.playsInline=true
+ video.setAttribute('aria-label','공식 기술 시연');video.poster=pics[code]
+ clip.prepend(video)
+ button.hidden=clip.querySelector('img').hidden=true
+ status.textContent='공식 영상 불러오는 중…'
+ video.onplaying=()=>status.textContent=''
+ video.src='https://www.streetfighter.com/6/assets/images/character/'+code.slice(0,-3)+'/skill/movie/'+code.slice(-3)+'.mp4'
+ video.play().catch(()=>{
+  if(!video.isConnected)return
+  stopClip(clip)
+  status.textContent='영상을 불러오지 못했습니다. 인터넷 연결과 공식 기술 목록을 확인해 주세요.'
+ })
+})
+document.addEventListener('toggle',e=>{
+ if(e.target.matches('details:not([open])'))e.target.querySelectorAll('.clip').forEach(stopClip)
+},true)
+function bonusMoves(){
+ const extra=bonus.filter(([code])=>current==='system'||current===code.slice(0,-3))
+ $('bonus').hidden=!config.photos||!extra.length||!!$('q').value||+$('kind').value!==0||fields.some(el=>el.value)||$('down').getAttribute('aria-pressed')==='true'
+ $('bonus').innerHTML='<summary>별도 프레임 행이 없는 공식 시연 · '+extra.length+'개</summary>'+extra.map(([code,title])=>'<div class="extra"><b>'+title+'</b>'+player(code)+'</div>').join('')
+}
+
+
 const data=rows.map((r,index)=>{
  const [id,g,name,command,pic]=r,x=dict[id],nums=r.slice(5,10).map(numbers)
  const title=r[20]
@@ -157,17 +207,35 @@ function frameText(v){
  if(v.includes('after landing')){let a=v.split(' ')[0].split('+');return (a.length===2?a[0]+' + ':'')+'착지 후 '+a.at(-1)}
  return v.replace('until landing','착지').replace(/^D$/,'다운')
 }
+function detailPanel(d){
+ const {r,x,pic,title,command}=d
+ const media=pic&&config.photos
+ const pair=(key,v)=>'<th scope="row">'+key+'</th><td>'+esc(v||'—')+'</td>'
+ const props=[['대미지',11,'공격 속성',17],['캔슬',10,'콤보 보정',12],['드라이브 획득 · 히트',13,'드라이브 감소 · 가드',14],['슈퍼 아츠 게이지 획득',16,'드라이브 감소 · 퍼니시',15]]
+ const stats=props.map(([a,i,b,j])=>'<tr>'+pair(a,r[i])+pair(b,r[j])+'</tr>').join('')
+ const frames=labels.map((label,i)=>{
+  let value=frameText(r[i+5])
+  if(i>=3&&/^\d+$/.test(value)&&+value>0)value='+'+value
+  return '<td>'+esc(value||'—')+'</td>'
+ }).join('')
+ const notes=r[18].split(' • ').filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')
+ return '<div class="extra"><div class="breakdown'+(media?' hasclip':'')+'">'+(media?player(pic):'')+
+ '<div class="numbers"><div class="inputline"><b>'+esc(title)+'</b> '+esc(r[19])+' <span class="cmd">'+esc(command)+'</span></div>'+
+ '<table class="timings" aria-label="프레임과 경직 차이"><thead><tr>'+labels.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody><tr>'+frames+'</tr></tbody></table>'+
+ '<table class="specs" aria-label="공격과 게이지 상세 수치"><tbody>'+stats+'</tbody></table></div></div>'+
+ (notes?'<ul class="notes">'+notes+'</ul>':'')+
+ '<div class="sources"><a target="_blank" rel="noopener" href="'+url(x)+'frame">공식 프레임 표 ↗</a><a target="_blank" rel="noopener" href="'+url(x)+'movelist">공식 기술 목록 ↗</a></div></div>'
+}
 function row(d){
  const {x,pic,title,command,key,g,r,name}=d
  const shot=!config.photos?'':pic?'<img class="shot" loading="lazy" alt="'+esc(title)+' 대표 이미지" src="'+pics[pic]+'">':'<span class="shot blank" aria-hidden="true"></span>'
- const info=['캔슬','대미지','콤보 보정','드라이브 획득 · 히트','드라이브 감소 · 가드','드라이브 감소 · 퍼니시','슈퍼 아츠 게이지 획득','공격 속성']
- return '<details><summary class="grid"><span class="move">'+shot+'<span><span class="meta">'+x.name+' · '+groups[g]+'</span><b>'+esc(title)+'</b><span class="cmd">'+esc(key||command)+'</span></span></span><span class="mobileband frames">프레임</span><span class="mobileband adv">경직 차이</span>'+labels.map((_,i)=>cell(d,i)).join('')+'<span class="chev">⌄</span></summary><div class="extra">'+(pic&&config.photos?'<img loading="lazy" alt="대표 장면" src="'+pics[pic]+'">':'')+'<b>'+esc(title)+'</b>　'+esc(r[19])+' '+esc(command)+'<p>'+labels.map((s,i)=>s+' '+esc(frameText(r[5+i])||'—')).join(' · ')+'</p><div class="stats">'+info.map((s,i)=>'<span><small>'+s+'</small>'+esc(r[10+i]||'—')+'</span>').join('')+'</div>'+(r[18]?'<p>'+r[18].split(' • ').filter(Boolean).map(esc).join('<br>')+'</p>':'')+'<a target="_blank" rel="noopener" href="'+url(x)+'frame">공식 프레임 표 ↗</a>　<a target="_blank" rel="noopener" href="'+url(x)+'movelist">공식 기술 목록 ↗</a></div></details>'
+ return '<details><summary class="grid"><span class="move">'+shot+'<span><span class="meta">'+x.name+' · '+groups[g]+'</span><b>'+esc(title)+'</b><span class="cmd">'+esc(key||command)+'</span></span></span><span class="mobileband frames">프레임</span><span class="mobileband adv">경직 차이</span>'+labels.map((_,i)=>cell(d,i)).join('')+'<span class="chev">⌄</span></summary>'+detailPanel(d)+'</details>'
 }
 function render(append=false){
  toggle()
  $('count').textContent=results.length.toLocaleString()+'개 기술'
  $('empty').hidden=results.length>0
- if(!append)$('list').replaceChildren()
+ if(!append){$('list').replaceChildren();bonusMoves()}
  $('list').insertAdjacentHTML('beforeend',results.slice(append?limit-80:0,limit).map(row).join(''))
  $('more').hidden=limit>=results.length
  $('more').textContent='더 보기  '+limit+' / '+results.length
