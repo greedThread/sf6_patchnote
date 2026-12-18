@@ -166,6 +166,28 @@ footer{border-top:1px solid var(--border);align-items:flex-start}.rights{display
 .specs tr{display:grid;grid-template-columns:51% 49%}.specs th{width:auto;text-align:left;padding-left:8px}
 .specs tbody,.specs{display:block}.specs :is(td,th){border-top:0}.specs td{border-left:0}.specs{border-top:1px solid var(--line)}
 }
+#prefs{width:min(440px,95vw);max-height:94dvh;padding:18px 22px;overscroll-behavior:contain}
+#prefs label{padding:8px 0;font-size:15px;gap:6px}
+#prefs select{padding:6px 8px;font-size:14px;max-width:56%}
+#prefs p{margin:10px 0}
+.inputPrefs{min-width:0;margin:6px 0 8px;border:1px solid #76619b;border-radius:8px;padding:0 12px 10px}
+.inputPrefs legend{font-weight:700;font-size:14px;color:var(--lime);padding:0 6px}
+#example{background:#161420;border-radius:6px;padding:8px 10px;margin-top:6px;text-align:center}
+.light #example{background:#eee9fb}
+.cmd{overflow-wrap:anywhere;white-space:normal;line-height:1.9}
+.cmd.both{display:grid;gap:3px;margin:4px 0;text-align:left}
+.cmd.both>span{display:block;min-width:0}
+.cmd.both small{display:inline-block;vertical-align:middle;margin-right:6px;letter-spacing:0;font:700 11px/1.8 "Malgun Gothic",sans-serif;padding:0 5px;border-radius:4px;background:#44385f;color:#eee6ff}
+.cmd.both>span+span small{background:#17474c;color:#9af6e8}
+.light .cmd.both small{background:#dcd0f5;color:#43277c}.light .cmd.both>span+span small{background:#c6ece4;color:#035c56}
+.missing{color:#ffadb6;letter-spacing:0;font-size:13px}.light .missing{color:#a02a3a}
+.sequence{vertical-align:middle}.or{opacity:.75}
+.keycap{display:inline-flex;position:relative;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 4px;vertical-align:middle;border-radius:6px;background:var(--cap,#dddbea);color:#161428;margin:2px 2px;font:bold 11px Arial;letter-spacing:0;box-shadow:inset 0 -2px #17102238,0 0 0 1px #18162f33}
+.keycap:has(svg){border-radius:50%;padding:1px}.keycap svg{width:18px;height:18px;fill:#18162b;color:var(--cap,#dddbea)}
+.keycap i{position:absolute;right:-4px;bottom:-2px;background:#211930;color:white;font:800 9px/12px Arial;width:12px;text-align:center;border-radius:50%}
+.azure{--cap:#72ccff}.gold{--cap:#ffcf54}.red{--cap:#ff8690}.green{--cap:#86eab3}.violet{--cap:#c6a6ff}
+.move>span:last-child{min-width:0}
+@media(max-width:480px){#prefs{padding:13px}#prefs label{font-size:14px}.cmd.both{font-size:13px}.cmd.both small{margin-right:4px}.inputPrefs{padding-inline:8px}}
 </style>
 <script>try{if(JSON.parse(localStorage.getItem('sf6.library.v1'))?.light)document.documentElement.classList.add('light')}catch{}</script>
 <header id="top"><b>STREET FIGHTER 6</b><div class="header-links"><button id="theme" class="btn" type="button" aria-label="밝은 모드" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></button><a id="patchnote" class="btn" href="https://greedthread.github.io/sf6_patchnote/" target="_blank" rel="noopener noreferrer" aria-label="패치노트 새 창에서 열기">패치노트 ↗</a><button id="gear" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>설정</button></div></header>
@@ -188,14 +210,19 @@ footer{border-top:1px solid var(--border);align-items:flex-start}.rights{display
 <span class="contact">오역 / 오류 문의 <a href="mailto:greed.thread@gmail.com">greed.thread@gmail.com</a> 으로 문의 주세요.</span></span><a id="official" target="_blank" rel="noopener">공식 프레임 표 ↗</a></footer>
 <button id="toplink" hidden aria-label="맨 위로">↑</button>
 <dialog id="prefs"><div class="line"><h2>화면 설정</h2><button class="close">닫기 ✕</button></div>
+<fieldset class="inputPrefs"><legend>커맨드 표시</legend>
+<label>방향 표기<select id="direction"><option value="arrow">방향키</option><option value="pad">숫자패드</option></select></label>
+<label>버튼 표기<select id="buttons"><option value="letters">영문 (LP, MP)</option><option value="icon">아이콘</option></select></label>
+<label>모던 커맨드 함께 보기<input type="checkbox" id="modern"></label>
+<div class="muted" style="margin:6px 0">표기 예시 · 주리 중 풍파인</div><div id="example" aria-live="polite"></div></fieldset>
 <label>밝은 모드<input type="checkbox" id="light"></label><label>기술 이미지 함께 보기<input type="checkbox" id="photos"></label><label>행 간격 좁게 보기<input type="checkbox" id="dense"></label><label>시작할 때 발생 필터 열기<input type="checkbox" id="startFilter"></label><label>시작 캐릭터<select id="start"></select></label><label>이 기기에 설정 저장<input type="checkbox" id="remember"></label><p class="muted" id="notice"></p><button class="btn accent close" style="width:100%">완료</button></dialog>
 <dialog id="guide"><div class="line"><h2>프레임 검색 안내</h2><button class="close">닫기 ✕</button></div>
-<p>필터에서 항목을 선택하면 최소·최대 입력칸이 열립니다. 최소와 최대에 같은 수를 넣으면 정확히 일치하는 기술을 찾습니다. 한쪽만 입력해도 됩니다. 필터는 모두 동시에 적용됩니다.</p>
+<p>모던 표기에서 L·M·H는 약·중·강, SP는 필살기, AUTO는 어시스트, DI는 드라이브 임팩트, DP는 드라이브 패리입니다. /는 다른 입력, [ ]는 모으기, N 또는 5는 중립입니다. 수치는 클래식 기준이며 모던 간편 입력은 대미지가 다를 수 있습니다.</p><p>필터에서 항목을 선택하면 최소·최대 입력칸이 열립니다. 최소와 최대에 같은 수를 넣으면 정확히 일치하는 기술을 찾습니다. 한쪽만 입력해도 됩니다. 필터는 모두 동시에 적용됩니다.</p>
 <p><b class="hot">발생</b>은 공격 판정이 처음 나오는 시점입니다. 지속은 판정이 있는 프레임 수이며, 4~6F라면 3F입니다. 다단 공격은 겹치는 구간을 한 번만 셉니다.</p>
 <p><b class="hot">회복</b>은 공격 후 경직입니다. 착지 후 경직은 표시된 값을 쓰고, 합산 표기는 더합니다. 전체 동작 시간만 있는 기술은 회복 검색에서 제외합니다.</p>
 <p>히트·가드 시 +는 유리, −는 불리, 다운은 상대가 쓰러지는 경우입니다. 범위는 검색 구간과 겹치면 포함됩니다. 정렬은 최솟값 기준입니다. 수치가 없는 칸은 해당 조건 검색에서 빠집니다.</p>
 <p>기술을 누르면 원문 수치와 조건을 확인할 수 있습니다. *는 특수 조건입니다. 강도별로 대표 이미지를 공유하며 이미지가 없는 기술은 사진 칸을 비워 둡니다.</p>
-</dialog><script src="./fighters.js?v=581092658f89"></script><script src="./moves.js?v=3dbb1e590cca"></script><script src="./shots-1.js?v=eedeb74b3a67"></script><script src="./shots-2.js?v=b74d28e5d919"></script><script src="./shots-3.js?v=c9c603aeb601"></script><script src="./shots-4.js?v=f149952c5ae3"></script><script src="./app.js?v=2e09f20daf96"></script></html>
+</dialog><script src="./fighters.js?v=581092658f89"></script><script src="./moves.js?v=3dbb1e590cca"></script><script src="./shots-1.js?v=eedeb74b3a67"></script><script src="./shots-2.js?v=b74d28e5d919"></script><script src="./shots-3.js?v=c9c603aeb601"></script><script src="./shots-4.js?v=f149952c5ae3"></script><script src="./app.js?v=2bb601b7f749"></script></html>
 
 
 
