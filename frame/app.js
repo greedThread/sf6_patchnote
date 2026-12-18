@@ -229,7 +229,7 @@ function filter(){
  return l==null?+(r!=null):r==null?-1:(l-r)*(n%2?1:-1)
  })
  quick.forEach((b,i)=>b.setAttribute('aria-pressed',bounds[shortcuts[i][0]]===shortcuts[i][1]))
- $('cols').innerHTML='<span class="movehead">기술 / 커맨드</span><span class="band frames">프레임</span><span class="band adv">경직 차이</span>'+labels.map((s,i)=>'<button class="'+([0,2].includes(i)?'hot':'')+'">'+s+(k===i?n%2?' ↑':' ↓':' ↕')+'</button>').join('')+'<span></span>'
+ $('cols').innerHTML='<span class="movehead">기술 / 커맨드<small class="expandHint">행을 누르면 상세 정보가 펼쳐집니다</small></span><span class="band frames">프레임</span><span class="band adv">경직 차이</span>'+labels.map((s,i)=>'<button class="'+([0,2].includes(i)?'hot':'')+'">'+s+(k===i?n%2?' ↑':' ↓':' ↕')+'</button>').join('')+'<span class="detailHead">상세</span>'
  $('cols').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{$('sort').value=2*i+1+(n===2*i+1?1:0);filter()})
  limit=80;render()
 }
@@ -266,7 +266,7 @@ function detailPanel(d){
 function row(d){
  const {x,pic,title,command,key,g,r,name}=d
  const shot=!config.photos?'':pic?'<img class="shot" loading="lazy" alt="'+esc(title)+' 대표 이미지" src="'+pics[pic]+'">':'<span class="shot blank" aria-hidden="true"></span>'
- return '<details><summary class="grid"><span class="move">'+shot+'<span><span class="meta">'+x.name+' · '+groups[g]+'</span><b>'+esc(title)+'</b>'+commands(d)+'</span></span><span class="mobileband frames">프레임</span><span class="mobileband adv">경직 차이</span>'+labels.map((_,i)=>cell(d,i)).join('')+'<span class="chev">⌄</span></summary>'+detailPanel(d)+'</details>'
+ return '<details><summary class="grid"><span class="move">'+shot+'<span><span class="meta">'+x.name+' · '+groups[g]+'</span><b>'+esc(title)+'</b>'+commands(d)+'</span></span><span class="mobileband frames">프레임</span><span class="mobileband adv">경직 차이</span>'+labels.map((_,i)=>cell(d,i)).join('')+'<span class="chev"><span class="actionText"><span>상세 정보 펼치기</span><span>상세 정보 접기</span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>'+detailPanel(d)+'</details>'
 }
 function render(append=false){
  toggle()

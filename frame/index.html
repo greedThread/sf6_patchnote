@@ -39,17 +39,17 @@ header .btn{display:flex;gap:7px;align-items:center;padding:5px 12px}header svg{
 #filters{padding:15px 18px;background:linear-gradient(115deg,#28213f,#1e1c2d);border:1px solid #493c69;border-radius:10px}
 #ranges{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}.range{min-width:0;font-size:14px;font-weight:bold}.range .flex{margin-top:6px;gap:5px;color:#a49cb9}.range input{padding:6px 2px;min-width:0;text-align:center;background:#11101b;color:white;width:100%}.range input:not(:placeholder-shown){border-color:#c0a3ff}.range input::placeholder{color:#9490a4;font-size:13px;font-weight:400}
 .hot{color:var(--lime)}.line{justify-content:space-between;margin-bottom:10px;font-size:14px}.line button,#reset{color:#ddccff;font-weight:700}#sort{font-size:13px;padding:5px 8px}
-.grid{display:grid;grid-template-columns:minmax(230px,2.9fr) repeat(5,minmax(74px,1fr)) 32px;gap:6px;align-items:center;text-align:center;padding:10px 16px}
+.grid{display:grid;grid-template-columns:minmax(230px,2.9fr) repeat(5,minmax(74px,1fr)) 48px;gap:6px;align-items:center;text-align:center;padding:10px 16px}
 #cols{position:sticky;top:0;z-index:1;background:#292735;border-radius:7px 7px 0 0;font-size:14px;font-weight:bold}#cols button:hover{color:var(--lime)}
 details{background:#191923;border-bottom:1px solid #353441}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover,details[open]{background:#222030}.move{display:flex;align-items:center;gap:14px;text-align:left;min-width:0}.move b{font-size:16px;line-height:1.4;display:block}.cmd{color:#d2c2ff;font:bold 14px/1.65 Arial,sans-serif;letter-spacing:.6px}.meta{font-size:12px;color:#b4afc8}.shot{flex:none;width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#302944;display:grid;place-items:center;font:bold 16px Arial;color:#d2c4ff;overflow:hidden}
-.val{font:700 17px/1.25 Arial,sans-serif}.val small{display:block;font:12px/1.4 sans-serif;color:#bfb9d2}.pos{color:#72e9bd}.neg{color:#ff929d}.chev{font-size:20px;color:#c9badf}details[open] .chev{transform:rotate(180deg)}
+.val{font:700 17px/1.25 Arial,sans-serif}.val small{display:block;font:12px/1.4 sans-serif;color:#bfb9d2}.pos{color:#72e9bd}.neg{color:#ff929d}
 .extra{padding:15px 20px 21px;border-top:1px dashed #464157;font-size:14px}.extra a,footer a{color:#d4beff;text-decoration:underline}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:12px 0;gap:10px}.stats span{background:#171621;border-radius:5px;padding:8px 12px}.stats small{display:block;color:#b9adcF}.extra p{color:#d5d2e3;margin:7px 0}.extra img{width:min(100%,350px);display:block;margin-bottom:10px;border-radius:6px}.muted,footer{color:#bbb6ce;font-size:13px}footer{padding:25px 0 60px}#more{margin:18px auto;display:block}#empty{text-align:center;padding:48px 0}dialog{width:min(420px,94vw);padding:22px;border-radius:14px}dialog::backdrop{background:#070610c9}dialog label{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #403c51}dialog input{width:23px;height:23px;accent-color:var(--lime)}dialog p{margin:16px 0}.tight summary{padding-block:5px}.tight .shot{width:75px}.tight .meta{font-size:11px}.tight .move b{font-size:14px}
 [hidden]{display:none!important}@media(max-width:410px){#roster .fighter span{font-size:clamp(8px,2.55vw,10px);letter-spacing:-.9px}.tools select{max-width:86px}}#toplink{position:fixed;right:12px;bottom:16px;border-radius:50%;width:44px;height:44px;background:#41365e;font-size:21px;z-index:2}
-@media(max-width:900px){#ranges{gap:8px}#filters{padding:12px}.shot{width:80px}.move{gap:9px}.grid{grid-template-columns:minmax(205px,2.9fr) repeat(5,1fr) 20px;padding:10px 8px}}
+@media(max-width:900px){#ranges{gap:8px}#filters{padding:12px}.shot{width:80px}.move{gap:9px}.grid{grid-template-columns:minmax(205px,2.9fr) repeat(5,1fr) 40px;padding:10px 8px}}
 @media(max-width:760px){
 .hero>div{padding-block:14px}.tools{gap:8px;margin-top:14px;padding-top:12px}.tools .heading{width:100%}.tools input{max-width:none;font-size:16px;padding-block:7px}.tools input::placeholder{font-size:13px}.tools select,.tools button{padding:8px;font-size:13px}.fighter span{font-size:11px}.fighter img{aspect-ratio:1.1}
 #ranges{grid-template-columns:1fr 1fr;gap:10px 16px}.range input{font-size:16px}.quick{gap:5px;margin:10px 0}.quick span,#cols{display:none}.quick button{font-size:12px;padding:6px 10px}.line{font-size:13px}
-details{border:1px solid var(--border);border-radius:9px;margin:8px 0}.grid{grid-template-columns:repeat(5,minmax(0,1fr));padding:11px;gap:9px 3px;position:relative}.move{grid-column:1/-1;padding-right:22px}.move b{font-size:15px}.shot{width:86px}.chev{position:absolute;top:15px;right:12px}.val{align-self:start}.val:before{content:attr(data-title);display:block;font:12px/1.7 sans-serif;color:#bdb8cc}.val small{font-size:10px}.extra{padding:13px}.stats{grid-template-columns:1fr 1fr}.tight .grid{gap:3px}.tight .shot{width:65px}.tight .val:before{font-size:11px}.heading h2{font-size:21px}footer{display:block}#sort{max-width:140px}header .btn{font-size:13px}
+details{border:1px solid var(--border);border-radius:9px;margin:8px 0}.grid{grid-template-columns:repeat(5,minmax(0,1fr));padding:11px;gap:9px 3px;position:relative}.move{grid-column:1/-1;padding-right:36px}.move b{font-size:15px}.shot{width:86px}.chev{position:absolute;top:9px;right:9px}.val{align-self:start}.val:before{content:attr(data-title);display:block;font:12px/1.7 sans-serif;color:#bdb8cc}.val small{font-size:10px}.extra{padding:13px}.stats{grid-template-columns:1fr 1fr}.tight .grid{gap:3px}.tight .shot{width:65px}.tight .val:before{font-size:11px}.heading h2{font-size:21px}footer{display:block}#sort{max-width:140px}header .btn{font-size:13px}
 }
 @media(max-width:370px){#roster{grid-template-columns:repeat(7,1fr)}#roster .fighter span{font-size:9px}.tools .heading{width:auto}.tools input{order:4;flex-basis:100%}.tools .heading h2{font-size:16px}.tools .heading .count{font-size:10px}.tools .heading{flex-wrap:wrap;gap:2px}.tools select{max-width:88px}.tools{gap:6px}.tools .heading:has(h2){max-width:44%}}
 
@@ -206,6 +206,22 @@ footer{border-top:1px solid var(--border);align-items:flex-start}.rights{display
 .keycap[data-key="HK"]{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGUAAABlCAMAAABjot39AAAAPFBMVEVHcEzwkpLvkZHwkpLwkpLvj4/vk5PvkpLwkpLwkpKzREHHXFapOTi8TkntjYzRaWTZcm7oh4ThfXrwk5MKhrcZAAAACnRSTlMAscqJeRZI3i5iaNZn8wAAA41JREFUeF7VWuvSqyAMrFZQwx3f/13PfL1FGgRTHGbO/m67TTZZIHDjQEi5Tn9YpRS36yHkNMxbinmYruRapnE7wjgtl0Rxn7cy5nsrkRy2MxhkA8eahGGjd0qZPyjlfLRJQOsFHMEp0N8A5UIjz4KKR2TIMEWsBLY+90+eHOgywH1yd+cF8hYkKH0GKrzlYYSzvuNQ+izUO56z6oh39TrQDLh3VYtTJC/Zo9E8mPgqAnFeEqf5cEScMok1+heYlzoVmuWVLdC/ASLS1CLx+nf4atIEkjTTiEp1Od0GV660gZC00AyFjkdNmrVZj8sr6isQDwvtoXyAS1ggPCrgyOqNvgYmvxAsRPk2uGzORiLKFdKMufqCC1kgU2cz5uvSnM0kFKuvhcVgdqGoKwg8drX6CkY+WuUSkn3eH00j0cDSUIxz0FBYKglmSHrFJi4UG4zFQqLMsm97l37U/b5Obj4ps/tee5N4A8bN9K6N/Na8S1hI+Mn+gkWCwQRM2UQlQ3vmkCBgr/+EFQapM3BdDeyGQFUBq+yr7z1+lrkPQ9gkZZ+W9Nm/ZfgkqD+qLIksqMx5k1YbgUuEQVlIc+HxhU+yhW9hZpQlI2UwdYfPAXbtP7/Ej4UURFPzRwqUID7lFyj+0Vc91KyLwu1/SdxktmZDWpgOytZFEdMik1nTMkhROGGacMCBSqsny5q3Rlo1qlRcFLBjWZ/tYigLRVQGaoEgzC4pU5mFwobovXfOh60MdYbFbjX8PyyhkcTrhOWgxjyfgBY+1pjMswBfGGJ+2C+099tp/LeXSvQxujS1Zgt9DD2ZAEJbttBNyfrSSuOBdsSMa2U7DRUY10q67qcBc2BN1lAnsodpoQmQX64l2Y8ReGYBUwuxdG9J4XjGRWUZ6T6ZT0MlobLgnv8Yii0J2fPj+aWBxhfmJHP2LKb5buNKkt6z50o+jSqe+EX2jFwIPg9T1HNknfd5kaD2kjW74JHg7II3hwkM4ckchsyUeE4TGTMlnI8xHcBCbT7GnPUBTxSc9dG5peIFE2t2sfBnsIGaF3MGi/NkxqHeMOfJdDZep7GmIopduHN+esCLwJrzI4YqjTavc4s31dYamu5fAAycGADMostdUod7Mbt0uOOzS4f7Srt0uHu1S4d75Fnw7sR1w5141/v9/m8V+r+7oG9IAusNSf/3MP3f9rS/UxplzzdX/d+P9X8L1+dd3z/4K7+SYmIk4AAAAABJRU5ErkJggg==")}
 .move>span:last-child{min-width:0}
 @media(max-width:480px){#prefs{padding:13px}#prefs label{font-size:14px}.cmd.both{font-size:13px}.cmd.both small{margin-right:4px}.inputPrefs{padding-inline:8px}}
+.detailHead{grid-area:1/7/3/8}
+.expandHint{display:block;font-size:12px;font-weight:400;color:#e0cdfd;margin-top:2px;line-height:1.45}
+.mobileHint{display:none}
+#list .chev{width:30px;height:30px;justify-self:center;align-self:center;border:1px solid #60507d;background:#302643;color:#decaff;border-radius:9px}
+.light #list .chev{background:#f3edff;border-color:#cab9ec;color:#5b2aa7}
+#list summary:is(:hover,:focus-visible) .chev,#list details[open] .chev{color:white;background:#6836bd;border-color:#a074f3}
+details[open] .chev svg{transform:rotate(180deg)}
+.actionText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+details[open] .actionText span:first-child,details:not([open]) .actionText span:last-child{display:none}
+summary.grid:focus-visible{outline:2px solid #af88ff;outline-offset:-2px}
+@media(max-width:760px){
+ .mobileHint{display:block;font-size:12px;color:#c7bddb;text-align:right;margin:6px 0}
+ .light .mobileHint{color:#55466d}
+ .mobileHint:has(~ #empty:not([hidden])){display:none}
+ #list .move{padding-right:36px}
+}
 </style><style>
 #newsButton{position:relative;display:grid;place-items:center;width:38px;min-height:36px;padding:0;color:inherit;background:#201f2c;border:1px solid #484457;border-radius:7px}
 #newsButton svg{width:19px;height:19px}
@@ -279,6 +295,7 @@ html:has(#newsDialog[open]){overflow:hidden}
 <div class="quick"><span>빠른 필터</span><button class="btn">발생 4F 이하</button><button class="btn">회복 10F 이하</button><button class="btn">가드 이득</button><button class="btn">가드 -4 이하</button><button class="btn" id="withpic">이미지 있음</button><button class="btn" id="down">히트 다운</button><button id="reset">↻ 초기화</button></div>
 <div class="line"><button id="help">ⓘ 수치 읽는 법</button><select id="sort" aria-label="정렬"></select></div>
 <div id="moveTabs" role="group" aria-label="기술 종류"></div>
+<div class="mobileHint">기술을 누르면 상세 정보가 펼쳐집니다</div>
 <div id="cols" class="grid"></div><section id="list"></section><p id="empty" hidden>조건에 맞는 기술이 없습니다.<br><button class="hot" id="clear">검색 조건 초기화</button></p><button class="btn" id="more">더 보기</button>
 <details id="bonus" hidden></details></main>
 <footer><span>CAPCOM 공식 프레임 데이터 · 2026.12.18 수집<br>기술 이미지는 공식 커맨드 목록의 대표 장면이며 버튼 아이콘은 CAPCOM 공식 프레임 표에서 가져왔습니다. 기술명과 설명은 비공식 한국어 번역입니다.
@@ -302,7 +319,7 @@ html:has(#newsDialog[open]){overflow:hidden}
 <p><b class="hot">회복</b>은 공격 후 경직입니다. 착지 후 경직은 표시된 값을 쓰고, 합산 표기는 더합니다. 전체 동작 시간만 있는 기술은 회복 검색에서 제외합니다.</p>
 <p>히트·가드 시 +는 유리, −는 불리, 다운은 상대가 쓰러지는 경우입니다. 범위는 검색 구간과 겹치면 포함됩니다. 정렬은 최솟값 기준입니다. 수치가 없는 칸은 해당 조건 검색에서 빠집니다.</p>
 <p>기술을 누르면 원문 수치와 조건을 확인할 수 있습니다. *는 특수 조건입니다. 강도별로 대표 이미지를 공유하며 이미지가 없는 기술은 사진 칸을 비워 둡니다.</p>
-</dialog><script src="./fighters.js?v=581092658f89"></script><script src="./moves.js?v=6feadb2c9473"></script><script src="./shots-1.js?v=eedeb74b3a67"></script><script src="./shots-2.js?v=b74d28e5d919"></script><script src="./shots-3.js?v=c9c603aeb601"></script><script src="./shots-4.js?v=f149952c5ae3"></script><script src="./app.js?v=2389f2dff7af"></script></html>
+</dialog><script src="./fighters.js?v=581092658f89"></script><script src="./moves.js?v=6feadb2c9473"></script><script src="./shots-1.js?v=eedeb74b3a67"></script><script src="./shots-2.js?v=b74d28e5d919"></script><script src="./shots-3.js?v=c9c603aeb601"></script><script src="./shots-4.js?v=f149952c5ae3"></script><script src="./app.js?v=baee262f873e"></script></html>
 
 
 
