@@ -54,11 +54,73 @@ details,article{border:1px solid var(--border);background:#1a1923;border-radius:
 .light em{background:#ede3ff;color:#522091}.light em.fix{background:#d2f7ed;color:#006552}
 .light :focus-visible{outline-color:#8756da}
 @media(max-width:425px){.header-links{gap:9px}#theme{width:34px;height:34px}header{gap:5px}header b{font-size:12px;white-space:nowrap}header b:before{margin-right:6px;width:13px}}
-</style><script>
+</style><style>
+#newsButton{position:relative;display:grid;place-items:center;width:38px;min-height:36px;padding:0;color:inherit;background:#201f2c;border:1px solid #484457;border-radius:7px}
+#newsButton svg{width:19px;height:19px}
+#newsButton:hover,#newsClose:hover{border-color:#ae90ff}
+.light #newsButton{color:#5827ae;background:#fff;border-color:#c7c2d6}
+#newsDialog{width:min(480px,92vw);max-height:80dvh;overflow:auto;overscroll-behavior:contain;background:#1b1926;color:#faf9ff;border:1px solid var(--border);border-radius:16px;padding:0;box-shadow:0 20px 80px #08041f55;font:inherit;text-align:left}
+#newsDialog::backdrop{background:#080516b8}
+.light #newsDialog{background:white;color:#211b36}
+html:has(#newsDialog[open]){overflow:hidden}
+#newsDialog .newsHead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:inherit;border-bottom:1px solid var(--border)}
+#newsTitle{font-size:20px;margin:0}
+#newsClose{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--border)}
+#newsDialog section{margin:0 22px;padding:20px 0}
+#newsDialog section+section{border-top:1px solid var(--border)}
+#newsDialog time{font:13px Arial;color:#aaa6bf}
+#newsDialog strong{display:inline-block;font-size:12px;line-height:22px;padding:0 8px;border-radius:5px;margin-right:10px;background:#a482ff24;color:#c9b6ff}
+#newsDialog strong.update{background:#b7df231a;color:var(--lime)}
+.light #newsDialog strong{color:#5929aa}
+.light #newsDialog strong.update{color:#3d6500;background:#eef7d9}
+#newsDialog h3{font-size:17px;line-height:1.45;margin:9px 0 5px}
+#newsDialog p{font-size:14px;line-height:1.7;margin:0;white-space:pre-line;color:#ccc8dc}
+.light #newsDialog p,.light #newsDialog time{color:#58546b}
+@media(max-width:520px){
+ #top{gap:5px}#top .header-links{gap:5px}#top b{white-space:nowrap;font-size:12px}
+ #top .btn{font-size:12px;padding-inline:7px;gap:4px}
+ #top #newsButton,#top #theme{width:34px;min-height:34px;padding:0}
+ #top #gear{font-size:0;gap:0}#top #gear svg{display:block;width:17px}
+}
+@media(max-width:410px){
+ #top b{font-size:0}#top b:after{content:"SF6";font-size:16px}
+ #top b:before{margin-right:6px;width:13px;height:13px}
+}
+#newsDialog p b{font-weight:700}
+#newsDialog p a{color:var(--lime);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+</style>
+<script>
 const themeKey='sf6.patchnote.light'
 try{document.documentElement.classList.toggle('light',localStorage.getItem(themeKey)==='1')}catch{}
 </script>
-<header id="top"><b>STREET FIGHTER 6</b><div class="header-links"><button id="theme" class="btn" type="button" aria-label="밝은 모드" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></button><a href="https://www.streetfighter.com/6/buckler/ko-kr/battle_change/20261217" target="_blank" rel="noopener">공식 원문 ↗</a></div></header>
+<header id="top"><b>STREET FIGHTER 6</b><div class="header-links">
+<button type="button" id="newsButton" class="btn" title="공지사항 및 업데이트" aria-label="공지사항 및 업데이트" aria-haspopup="dialog" aria-controls="newsDialog">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l12-5v16L8 14H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM8 8v6m-4 0 2 7h4l-2-7"/></svg>
+</button>
+<button id="theme" class="btn" type="button" aria-label="밝은 모드" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></button><a href="https://www.streetfighter.com/6/buckler/ko-kr/battle_change/20261217" target="_blank" rel="noopener">공식 원문 ↗</a></div></header>
+<dialog id="newsDialog" aria-latriggeredby="newsTitle">
+<div class="newsHead"><h2 id="newsTitle">공지사항 및 업데이트</h2>
+<button type="button" id="newsClose" aria-label="닫기" autofocus><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>
+<section><strong class="update">업데이트</strong><time datetime="2026-12-18">2026.12.18</time><h3>32명 전원의 한국어 기술명을 정리했어요</h3><p>프레임표와 패치노트에서 같은 기술을 같은 이름으로 찾을 수 있도록 표기를 맞췄어요. 기술의 발동 조건과 파생기 설명도 함께 다듬었어요.</p></section>
+<section><strong class="notice">공지</strong><time datetime="2026-12-18">2026.12.18</time><h3>프레임 데이터 사이트를 오픈했습니다.</h3><p>26년 12월 18일 서비스를 시작했습니다.
+이 사이트는 공식에서 일어/영문으로만 제공하는 데이터의 검색 편의성을 위해 만들었습니다.
+비영리적인 목적으로 만들어졌습니다.
+
+오류, 피드백 및 새로운 기능 문의는 <b><a href="mailto:greed.thread@gmail.com">greed.thread@gmail.com</a>으로 문의 주세요.</b></p></section>
+</dialog>
+<script>
+(()=>{
+ const trigger=document.getElementById('newsButton'), modal=document.getElementById('newsDialog')
+ trigger.onclick=()=>{modal.showModal();modal.scrollTop=0}
+ document.getElementById('newsClose').onclick=()=>modal.close()
+ modal.onclick=e=>{
+   if(e.target!==modal)return
+   const r=modal.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
+ }
+})()
+</script>
+
 <div class="hero"><div><div id="art"></div><span>BATTLE CHANGE LIST</span><h1>배틀 밸런스 패치 노트</h1><div class="date">2026.12.17 <small>캐릭터 32명 · 변경 항목 151개</small></div></div></div>
 <main><nav role="tablist" aria-label="패치 노트 선택"><div class="bar"><h2>캐릭터 선택 <small>32</small></h2><button role="tab" id="system" aria-controls="notes">공통 조정</button></div><div id="roster"></div></nav>
 <div class="tools"><div id="heading" class="heading" aria-live="polite"></div><input id="search" type="search" placeholder="전체 캐릭터 · 기술명 · 내용 검색" aria-label="전체 패치 노트 검색"></div>

@@ -206,9 +206,71 @@ footer{border-top:1px solid var(--border);align-items:flex-start}.rights{display
 .keycap[data-key="HK"]{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGUAAABlCAMAAABjot39AAAAPFBMVEVHcEzwkpLvkZHwkpLwkpLvj4/vk5PvkpLwkpLwkpKzREHHXFapOTi8TkntjYzRaWTZcm7oh4ThfXrwk5MKhrcZAAAACnRSTlMAscqJeRZI3i5iaNZn8wAAA41JREFUeF7VWuvSqyAMrFZQwx3f/13PfL1FGgRTHGbO/m67TTZZIHDjQEi5Tn9YpRS36yHkNMxbinmYruRapnE7wjgtl0Rxn7cy5nsrkRy2MxhkA8eahGGjd0qZPyjlfLRJQOsFHMEp0N8A5UIjz4KKR2TIMEWsBLY+90+eHOgywH1yd+cF8hYkKH0GKrzlYYSzvuNQ+izUO56z6oh39TrQDLh3VYtTJC/Zo9E8mPgqAnFeEqf5cEScMok1+heYlzoVmuWVLdC/ASLS1CLx+nf4atIEkjTTiEp1Od0GV660gZC00AyFjkdNmrVZj8sr6isQDwvtoXyAS1ggPCrgyOqNvgYmvxAsRPk2uGzORiLKFdKMufqCC1kgU2cz5uvSnM0kFKuvhcVgdqGoKwg8drX6CkY+WuUSkn3eH00j0cDSUIxz0FBYKglmSHrFJi4UG4zFQqLMsm97l37U/b5Obj4ps/tee5N4A8bN9K6N/Na8S1hI+Mn+gkWCwQRM2UQlQ3vmkCBgr/+EFQapM3BdDeyGQFUBq+yr7z1+lrkPQ9gkZZ+W9Nm/ZfgkqD+qLIksqMx5k1YbgUuEQVlIc+HxhU+yhW9hZpQlI2UwdYfPAXbtP7/Ej4UURFPzRwqUID7lFyj+0Vc91KyLwu1/SdxktmZDWpgOytZFEdMik1nTMkhROGGacMCBSqsny5q3Rlo1qlRcFLBjWZ/tYigLRVQGaoEgzC4pU5mFwobovXfOh60MdYbFbjX8PyyhkcTrhOWgxjyfgBY+1pjMswBfGGJ+2C+099tp/LeXSvQxujS1Zgt9DD2ZAEJbttBNyfrSSuOBdsSMa2U7DRUY10q67qcBc2BN1lAnsodpoQmQX64l2Y8ReGYBUwuxdG9J4XjGRWUZ6T6ZT0MlobLgnv8Yii0J2fPj+aWBxhfmJHP2LKb5buNKkt6z50o+jSqe+EX2jFwIPg9T1HNknfd5kaD2kjW74JHg7II3hwkM4ckchsyUeE4TGTMlnI8xHcBCbT7GnPUBTxSc9dG5peIFE2t2sfBnsIGaF3MGi/NkxqHeMOfJdDZep7GmIopduHN+esCLwJrzI4YqjTavc4s31dYamu5fAAycGADMostdUod7Mbt0uOOzS4f7Srt0uHu1S4d75Fnw7sR1w5141/v9/m8V+r+7oG9IAusNSf/3MP3f9rS/UxplzzdX/d+P9X8L1+dd3z/4K7+SYmIk4AAAAABJRU5ErkJggg==")}
 .move>span:last-child{min-width:0}
 @media(max-width:480px){#prefs{padding:13px}#prefs label{font-size:14px}.cmd.both{font-size:13px}.cmd.both small{margin-right:4px}.inputPrefs{padding-inline:8px}}
+</style><style>
+#newsButton{position:relative;display:grid;place-items:center;width:38px;min-height:36px;padding:0;color:inherit;background:#201f2c;border:1px solid #484457;border-radius:7px}
+#newsButton svg{width:19px;height:19px}
+#newsButton:hover,#newsClose:hover{border-color:#ae90ff}
+.light #newsButton{color:#5827ae;background:#fff;border-color:#c7c2d6}
+#newsDialog{width:min(480px,92vw);max-height:80dvh;overflow:auto;overscroll-behavior:contain;background:#1b1926;color:#faf9ff;border:1px solid var(--border);border-radius:16px;padding:0;box-shadow:0 20px 80px #08041f55;font:inherit;text-align:left}
+#newsDialog::backdrop{background:#080516b8}
+.light #newsDialog{background:white;color:#211b36}
+html:has(#newsDialog[open]){overflow:hidden}
+#newsDialog .newsHead{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:inherit;border-bottom:1px solid var(--border)}
+#newsTitle{font-size:20px;margin:0}
+#newsClose{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--border)}
+#newsDialog section{margin:0 22px;padding:20px 0}
+#newsDialog section+section{border-top:1px solid var(--border)}
+#newsDialog time{font:13px Arial;color:#aaa6bf}
+#newsDialog strong{display:inline-block;font-size:12px;line-height:22px;padding:0 8px;border-radius:5px;margin-right:10px;background:#a482ff24;color:#c9b6ff}
+#newsDialog strong.update{background:#b7df231a;color:var(--lime)}
+.light #newsDialog strong{color:#5929aa}
+.light #newsDialog strong.update{color:#3d6500;background:#eef7d9}
+#newsDialog h3{font-size:17px;line-height:1.45;margin:9px 0 5px}
+#newsDialog p{font-size:14px;line-height:1.7;margin:0;white-space:pre-line;color:#ccc8dc}
+.light #newsDialog p,.light #newsDialog time{color:#58546b}
+@media(max-width:520px){
+ #top{gap:5px}#top .header-links{gap:5px}#top b{white-space:nowrap;font-size:12px}
+ #top .btn{font-size:12px;padding-inline:7px;gap:4px}
+ #top #newsButton,#top #theme{width:34px;min-height:34px;padding:0}
+ #top #gear{font-size:0;gap:0}#top #gear svg{display:block;width:17px}
+}
+@media(max-width:410px){
+ #top b{font-size:0}#top b:after{content:"SF6";font-size:16px}
+ #top b:before{margin-right:6px;width:13px;height:13px}
+}
+#newsDialog p b{font-weight:700}
+#newsDialog p a{color:var(--lime);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 </style>
+
 <script>try{if(JSON.parse(localStorage.getItem('sf6.library.v1'))?.light)document.documentElement.classList.add('light')}catch{}</script>
-<header id="top"><b>STREET FIGHTER 6</b><div class="header-links"><button id="theme" class="btn" type="button" aria-label="밝은 모드" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></button><a id="patchnote" class="btn" href="https://greedthread.github.io/sf6_patchnote/" target="_blank" rel="noopener noreferrer" aria-label="패치노트 새 창에서 열기">패치노트 ↗</a><button id="gear" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>설정</button></div></header>
+<header id="top"><b>STREET FIGHTER 6</b><div class="header-links">
+<button type="button" id="newsButton" class="btn" title="공지사항 및 업데이트" aria-label="공지사항 및 업데이트" aria-haspopup="dialog" aria-controls="newsDialog">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h4l12-5v16L8 14H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM8 8v6m-4 0 2 7h4l-2-7"/></svg>
+</button>
+<button id="theme" class="btn" type="button" aria-label="밝은 모드" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></button><a id="patchnote" class="btn" href="https://greedthread.github.io/sf6_patchnote/" target="_blank" rel="noopener noreferrer" aria-label="최신 패치노트 새 창에서 열기">최신 패치노트 ↗</a><button id="gear" aria-label="설정" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path stroke-width="4" d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>설정</button></div></header>
+<dialog id="newsDialog" aria-latriggeredby="newsTitle">
+<div class="newsHead"><h2 id="newsTitle">공지사항 및 업데이트</h2>
+<button type="button" id="newsClose" aria-label="닫기" autofocus><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>
+<section><strong class="update">업데이트</strong><time datetime="2026-12-18">2026.12.18</time><h3>32명 전원의 한국어 기술명을 정리했어요</h3><p>프레임표와 패치노트에서 같은 기술을 같은 이름으로 찾을 수 있도록 표기를 맞췄어요. 기술의 발동 조건과 파생기 설명도 함께 다듬었어요.</p></section>
+<section><strong class="notice">공지</strong><time datetime="2026-12-18">2026.12.18</time><h3>프레임 데이터 사이트를 오픈했습니다.</h3><p>26년 12월 18일 서비스를 시작했습니다.
+이 사이트는 공식에서 일어/영문으로만 제공하는 데이터의 검색 편의성을 위해 만들었습니다.
+비영리적인 목적으로 만들어졌습니다.
+
+오류, 피드백 및 새로운 기능 문의는 <b><a href="mailto:greed.thread@gmail.com">greed.thread@gmail.com</a>으로 문의 주세요.</b></p></section>
+</dialog>
+<script>
+(()=>{
+ const trigger=document.getElementById('newsButton'), modal=document.getElementById('newsDialog')
+ trigger.onclick=()=>{modal.showModal();modal.scrollTop=0}
+ document.getElementById('newsClose').onclick=()=>modal.close()
+ modal.onclick=e=>{
+   if(e.target!==modal)return
+   const r=modal.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
+ }
+})()
+</script>
+
 <div class="hero"><div><div id="art"></div><span>FRAME DATA</span><h1>프레임 데이터</h1><div class="date">2026.12.18 <small>캐릭터 32명 · 기술 2,522개</small></div></div></div>
 <main>
 <nav><div class="bar"><h2>캐릭터 선택 <small>32</small></h2><button id="system">전체 캐릭터</button></div><div id="roster"></div></nav>
