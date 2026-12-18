@@ -202,26 +202,16 @@ function cell(d,i){
  if(i>=3&&v.length){cls=v[0]>0?'pos':v.at(-1)<0?'neg':'';if(/^\d+$/.test(s)&&+s>0)s='+'+s}
  if(s==='D')s='다운';return '<span data-title="'+labels[i]+'" class="val '+cls+'">'+esc(s)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'
 }
-function frameText(v){
- if(v.includes('total frames'))return '전체 '+v.split(' ')[0]+'프레임'
- if(v.includes('after landing')){let a=v.split(' ')[0].split('+');return (a.length===2?a[0]+' + ':'')+'착지 후 '+a.at(-1)}
- return v.replace('until landing','착지').replace(/^D$/,'다운')
-}
 function detailPanel(d){
  const {r,x,pic,title,command}=d
  const media=pic&&config.photos
  const pair=(key,v)=>'<th scope="row">'+key+'</th><td>'+esc(v||'—')+'</td>'
  const props=[['대미지',11,'공격 속성',17],['캔슬',10,'콤보 보정',12],['드라이브 획득 · 히트',13,'드라이브 감소 · 가드',14],['슈퍼 아츠 게이지 획득',16,'드라이브 감소 · 퍼니시',15]]
  const stats=props.map(([a,i,b,j])=>'<tr>'+pair(a,r[i])+pair(b,r[j])+'</tr>').join('')
- const frames=labels.map((label,i)=>{
-  let value=frameText(r[i+5])
-  if(i>=3&&/^\d+$/.test(value)&&+value>0)value='+'+value
-  return '<td>'+esc(value||'—')+'</td>'
- }).join('')
- const notes=r[18].split(' • ').filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')
+ const windows=d.nums[1].length&&r[6].length>10?'<li>타격 구간 '+esc(r[6])+'프레임</li>':''
+ const notes=windows+r[18].split(' • ').filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('')
  return '<div class="extra"><div class="breakdown'+(media?' hasclip':'')+'">'+(media?player(pic):'')+
  '<div class="numbers"><div class="inputline"><b>'+esc(title)+'</b> '+esc(r[19])+' <span class="cmd">'+esc(command)+'</span></div>'+
- '<table class="timings" aria-label="프레임과 경직 차이"><thead><tr>'+labels.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody><tr>'+frames+'</tr></tbody></table>'+
  '<table class="specs" aria-label="공격과 게이지 상세 수치"><tbody>'+stats+'</tbody></table></div></div>'+
  (notes?'<ul class="notes">'+notes+'</ul>':'')+
  '<div class="sources"><a target="_blank" rel="noopener" href="'+url(x)+'frame">공식 프레임 표 ↗</a><a target="_blank" rel="noopener" href="'+url(x)+'movelist">공식 기술 목록 ↗</a></div></div>'
