@@ -85,13 +85,13 @@ const arrows='↙↓↘←N→↖↑↗'
 const digits='123456789'
 const toPad=s=>s.replace(/[↙↓↘←N→↖↑↗]/g,c=>digits[arrows.indexOf(c)])
 const toArrows=s=>s.replace(/[1-9](?!개)/g,c=>arrows[Number(c)-1])
-const namesForButtons={LP:'약손',MP:'중손',HP:'강손',LK:'약발',MK:'중발',HK:'강발',P:'펀치',K:'킥',L:'약',M:'중',H:'강',AUTO:'어시스트',SP:'필살기',DI:'드라이브 임팩트',DP:'드라이브 패리'}
+const namesForButtons={LP:'약손',MP:'중손',HP:'강손',LK:'약발',MK:'중발',HK:'강발',P:'펀치',K:'킥',L:'약',M:'중',H:'강',AUTO:'어시스트',SP:'필살기',DI:'드라이브 임팩트',DP:'드라이브 패리',any:'공격 버튼',throw:'잡기',repeat:'연타'}
 function buttonIcon(token){
- const label=namesForButtons[token]
- const type=token.match(/^[LMH]?[PK]$/)?token.slice(-1):''
- const palette=({L:'azure',M:'gold',H:'red',SP:'green',AUTO:'violet',DI:'red',DP:'azure'})[type?token.slice(0,-1):token]||'plain'
- const shape=type==='P'?'<path d="M5 14 3 9l2-5 3-1h9l3 3v6l-3 4H8zM8 17h9v4H8z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M6 9h5l2 3-1 2M9 4v3m4-3v3m4-3v3"/>':type==='K'?'<path d="m3 6 7-3 3 8 3 2 5 1 1 4-2 2H5l-1-4 2-4z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5 17h16M5 9l6-3"/>':''
- return '<span class="keycap '+palette+'" title="'+label+' ('+token+')" role="img" aria-label="'+label+'">'+(shape?'<svg viewBox="0 0 24 24" aria-hidden="true">'+shape+'</svg>'+(token.length===2?'<i>'+token[0]+'</i>':''):token)+'</span>'
+ const extra={'공격':'any','잡기':'throw','연타':'repeat'}
+ const key=extra[token]||token
+ const label=namesForButtons[key]+(extra[token]?'':' ('+key+')')
+ const letter=/^[LMH]$/.test(key)?key:''
+ return '<span class="keycap" data-key="'+key+'" title="'+label+'" role="img" aria-label="'+label+'">'+letter+'</span>'
 }
 function notation(cmd,isModern=false){
  if(!cmd)return ''
@@ -101,7 +101,10 @@ function notation(cmd,isModern=false){
   let str=esc(part.trim()).replaceAll('›',' › ')
   if(isModern)str=str.replace(/([LMH])(?=SP|L|M|H)/g,'$1+')
   if(!isModern)str=str.replace(/^([N↓])(?=[LMH][PK])/,'$1+')
-  if(icon)str=str.replace(isModern?/AUTO|SP|DI|DP|[LMH]/g:/[LMH]?[PK]/g,buttonIcon)
+  if(icon){
+   if(isModern)str=str.replaceAll('공격 2개','공격공격').replaceAll('공격 3개','공격공격공격')
+   str=str.replace(isModern?/AUTO|SP|DI|DP|[LMH]|공격|잡기|연타/g:/[LMH]?[PK]/g,buttonIcon)
+  }
   return '<span class="sequence">'+str+'</span>'
  }).join('<span class="or"> / </span>')
 }
